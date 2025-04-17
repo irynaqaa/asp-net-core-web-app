@@ -1,0 +1,46 @@
+
+
+.file-language {
+    font-size: 14px;
+    font-weight: bold;
+    color: #337ab7;
+}
+
+.file-language::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    background-size: 16px 16px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.file-language.java::before {
+    background-image: url('java-logo.png');
+}
+
+.file-language.python::before {
+    background-image: url('python-logo.png');
+}
+
+.file-language.javascript::before {
+    background-image: url('javascript-logo.png');
+}
+
+.file-language.css::before {
+    background-image: url('css-logo.png');
+}
+
+.file-language.html::before {
+    background-image: url('html-logo.png');
+}
+
+.file-language.unknown::before {
+    background-image: url('unknown-logo.png');
+}
+
+.file-language:not(.java):not(.python):not(.javascript):not(.css):not(.html) {
+    color: #666;
+}

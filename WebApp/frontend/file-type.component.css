@@ -1,0 +1,34 @@
+
+
+package frontend;
+
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: 'app-file-type',
+  templateUrl: './file-type.component.html',
+  styleUrls: ['./file-type.component.css']
+})
+export class FileTypeComponent implements OnInit {
+
+  fileTypes = [
+    { type: 'document', color: '#337ab7' },
+    { type: 'image', color: '#5cb85c' },
+    { type: 'video', color: '#5bc0de' },
+    { type: 'audio', color: '#f0ad4e' },
+    { type: 'unknown', color: '#ccc' }
+  ];
+
+  detectedFileType = 'unknown';
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+  getFileTypeColor(fileType: string): string {
+    const fileTypeObj = this.fileTypes.find(ft => ft.type === fileType);
+    return fileTypeObj ? fileTypeObj.color : '#ccc';
+  }
+
+}

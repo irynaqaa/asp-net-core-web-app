@@ -1,0 +1,50 @@
+
+
+```html
+<div class="file-metadata" *ngIf="fileMetadata">
+  <h2>File Metadata</h2>
+  <ul>
+    <li *ngIf="fileMetadata.name">
+      <strong>Name:</strong> {{ fileMetadata.name }}
+    </li>
+    <li *ngIf="fileMetadata.size">
+      <strong>Size:</strong> {{ fileMetadata.size | fileSize }}
+    </li>
+    <li *ngIf="fileMetadata.type">
+      <strong>Type:</strong> {{ fileMetadata.type }}
+    </li>
+    <li *ngIf="fileMetadata.lastModified">
+      <strong>Last Modified:</strong> {{ fileMetadata.lastModified | date }}
+    </li>
+    <li *ngIf="fileMetadata.author">
+      <strong>Author:</strong> {{ fileMetadata.author }}
+    </li>
+    <li *ngIf="fileMetadata.description">
+      <strong>Description:</strong> {{ fileMetadata.description }}
+    </li>
+  </ul>
+  <div *ngIf="fileMetadata.tags">
+    <h3>Tags:</h3>
+    <ul>
+      <li *ngFor="let tag of fileMetadata.tags">
+        {{ tag }}
+      </li>
+    </ul>
+  </div>
+  <div *ngIf="!fileMetadata.name || !fileMetadata.size || !fileMetadata.type || !fileMetadata.lastModified || !fileMetadata.author || !fileMetadata.description">
+    <p>Error: File metadata object is missing required properties.
+  </div>
+  <div *ngIf="Object.keys(fileMetadata).length > 6">
+    <h3>Additional Properties:</h3>
+    <ul>
+      <li *ngFor="let property of Object.keys(fileMetadata).slice(6)">
+        <strong>{{ property }}:</strong> {{ fileMetadata[property] }}
+      </li>
+    </ul>
+  </div>
+</div>
+<div *ngIf="!fileMetadata">
+  <h2>File Metadata</h2>
+  <p>No file metadata available.</p>
+</div>
+```

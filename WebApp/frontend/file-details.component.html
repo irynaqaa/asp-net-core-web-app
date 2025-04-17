@@ -1,0 +1,30 @@
+
+
+```html
+<div *ngIf="fileDetails && typeof fileDetails === 'object'">
+  <div *ngIf="fileDetails.fileName && fileDetails.fileSize && fileDetails.fileType && fileDetails.lastModified">
+    <div>
+      <span>File Name:</span>
+      <span>{{ fileDetails.fileName }}</span>
+    </div>
+    <div>
+      <span>File Size:</span>
+      <span>{{ fileDetails.fileSize }}</span>
+    </div>
+    <div>
+      <span>File Type:</span>
+      <span>{{ fileDetails.fileType }}</span>
+    </div>
+    <div>
+      <span>File Last Modified:</span>
+      <span>{{ fileDetails.lastModified }}</span>
+    </div>
+  </div>
+  <div *ngIf="!(fileDetails.fileName && fileDetails.fileSize && fileDetails.fileType && fileDetails.lastModified)">
+    <span>Invalid file details.</span>
+  </div>
+</div>
+<div *ngIf="!fileDetails || typeof fileDetails !== 'object'">
+  <span>No file details available.</span>
+</div>
+```

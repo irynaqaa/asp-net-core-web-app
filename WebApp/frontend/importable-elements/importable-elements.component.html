@@ -1,0 +1,25 @@
+
+
+```html
+<div class="importable-elements-container">
+  <mat-form-field>
+    <input matInput [(ngModel)]="filePath" placeholder="File Path">
+  </mat-form-field>
+  <mat-form-field>
+    <input matInput [(ngModel)]="searchTerm" placeholder="Search">
+  </mat-form-field>
+  <mat-table [dataSource]="filteredImportableElements" class="mat-elevation-z8">
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.name }} </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="description">
+      <mat-header-cell *matHeaderCellDef> Description </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{ element.description }} </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="['name', 'description']"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: ['name', 'description']"></mat-row>
+  </mat-table>
+  <mat-paginator [length]="filteredImportableElements.length" [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+</div>
+```

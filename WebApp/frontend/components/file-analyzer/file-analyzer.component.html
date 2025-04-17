@@ -1,0 +1,15 @@
+
+
+```html
+<div class="file-analyzer">
+  <input type="file" #fileInput (change)="onFileSelected($event)" required>
+  <button (click)="analyzeFile()" [disabled]="!fileInput.value">Analyze File</button>
+  <table *ngIf="extractedInfo && extractedInfo.length > 0">
+    <tr *ngFor="let info of extractedInfo">
+      <td>{{ info.key }}</td>
+      <td>{{ info.value }}</td>
+    </tr>
+  </table>
+  <p *ngIf="!extractedInfo || extractedInfo.length === 0">No data available</p>
+</div>
+```
