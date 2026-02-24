@@ -1,0 +1,21 @@
+namespace WebApp.Views.Redirect
+{
+    @model RedirectViewModel
+
+    @{
+        ViewData["Title"] = "Redirection Process";
+    }
+
+    <h1>@ViewData["Title"]</h1>
+
+    <div>
+        <p>You are being redirected to @Model.RedirectUrl.</p>
+        <p>If you are not redirected automatically, <a href="@Model.RedirectUrl">click here</a>.</p>
+    </div>
+
+    <script>
+        setTimeout(function () {
+            window.location.href = '@Model.RedirectUrl';
+        }, @Model.RedirectDelay);
+    </script>
+}

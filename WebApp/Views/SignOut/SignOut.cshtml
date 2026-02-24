@@ -1,0 +1,31 @@
+namespace WebApp.Views.SignOut
+{
+    @model string
+
+    @{
+        ViewData["Title"] = "Sign Out";
+    }
+
+    <h2>@ViewData["Title"]</h2>
+    <p>Are you sure you want to sign out?</p>
+    <form id="signOutForm" method="post" asp-controller="SignOut" asp-action="SignOut">
+        <button type="submit">Sign Out</button>
+    </form>
+
+    <script>
+        document.getElementById('signOutForm').onsubmit = function (event) {
+            event.preventDefault();
+            fetch(this.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({})
+            }).then(response => {
+                if (response.ok) {
+                    window.location.href = '/';
+                }
+            });
+        };
+    </script>
+}
