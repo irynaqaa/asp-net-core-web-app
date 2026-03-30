@@ -1,0 +1,44 @@
+@* DragView.cshtml *@
+
+@{
+    ViewBag.Title = "Drag Example";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="draggable" id="drag1" style="width:100px;height:100px;background-color:red;position:absolute;cursor:move;">
+    Drag me!
+</div>
+
+<script>
+    function dragElement(elmnt) {
+        var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        elmnt.onmousedown = mouseDown;
+
+        function mouseDown(e) {
+            e = e || window.event;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+        }
+
+        function elementDrag(e) {
+            e = e || window.event;
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+            elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        }
+
+        function closeDragElement() {
+            document.onmouseup = null;
+            document.onmousemove = null;
+        }
+    }
+
+    // Initialize drag functionality
+    dragElement(document.getElementById("drag1"));
+</script>

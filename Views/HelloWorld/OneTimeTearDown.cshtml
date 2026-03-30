@@ -1,0 +1,38 @@
+@model OneTimeTearDownModel
+
+@{
+    Layout = null;
+}
+
+<h2>One Time Tear Down Results</h2>
+
+@if (Model.Success)
+{
+    <div class="alert alert-success">
+        <strong>Success:</strong> @Model.Message
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong>Error:</strong> @Model.Message
+    </div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Assertion</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var assertion in Model.Assertions)
+        {
+            <tr>
+                <td>@assertion.Description</td>
+                <td>@(assertion.Passed ? "Passed" : "Failed")</td>
+            </tr>
+        }
+    </tbody>
+</table>

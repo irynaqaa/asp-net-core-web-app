@@ -1,37 +1,55 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
-using WebApp.Models;
+using System;
+using YourAppName.ViewModels;
 
-namespace WebApp.Controllers
+namespace YourAppName.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly IUserSessionService UserSessionService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(IUserSessionService userSessionService)
         {
-            _logger = logger;
+            UserSessionService = userSessionService;
         }
 
+        [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            try
+            {
+                if (UserSessionService.IsUserAuthenticated() || User.Identity.IsAuthenticated)
+                {
+                    var userName = UserSessionService.GetAuthenticatedUserName() ?? User.Identity.Name;
+                    var userSessionViewModel = new UserSessionViewModel { Name = userName };
+                    ViewBag.UserName = userSessionViewModel;
+                    return View(new HomeViewModel { Result = string.Empty });
+                }
+                return RedirectToAction("SignIn", "Account");
+            }
+            catch(Exception ex)
+            {
+                // Log the error (elided for brevity)
+                return View("Error", new ErrorViewModel { RequestId = HttpContext.TraceIdentifier });
+            }
         }
 
-        public IActionResult Privacy()
+        [HttpGet]
+        public IActionResult ThrowExceptionForTesting()
         {
-            return View();
+            throw new Exception("This is a test exception.");
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public IActionResult SignOut()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            // Implement sign-out logic here
+            return RedirectToAction("Index");
         }
+
+        // Implement userSession getter if needed
+        public UserSessionViewModel UserSession => new UserSessionViewModel
+        {
+            Name = UserSessionService.GetAuthenticatedUserName() ?? User.Identity.Name
+        };
     }
 }

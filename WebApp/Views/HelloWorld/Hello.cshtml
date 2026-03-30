@@ -1,0 +1,52 @@
+@model HelloResponse
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Greeting</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div>
+        <h1>@Model.Result</h1>
+        <form id="greetForm">
+            <label for="name">Enter your name:</label>
+            <input type="text" id="name" name="name" required />
+            <button type="submit">Greet</button>
+        </form>
+        <div id="errorMessage" style="color: red;"></div>
+    </div>
+    <script>
+        $(document).ready(function() {
+            $('#greetForm').submit(function(event) {
+                event.preventDefault(); // Prevent standard form submission
+                const name = $('#name').val();
+                if (!name) {
+                    $('#errorMessage').text('Name cannot be empty.');
+                    return;
+                }
+                $('#errorMessage').text(''); // Clear any previous error messages
+
+                // Perform AJAX submission
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GreetUser", "Hello")',
+                    data: { name: name },
+                    success: function(response) {
+                        if (response.error) {
+                            $('#errorMessage').text(response.error);
+                        } else {
+                            $('h1').text(response.greeting);
+                        }
+                    },
+                    error: function() {
+                        $('#errorMessage').text('An error occurred while processing your request.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

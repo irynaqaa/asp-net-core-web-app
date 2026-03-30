@@ -1,0 +1,22 @@
+@{
+    ViewBag.Title = "Sign Out";
+}
+
+<h2>Sign Out</h2>
+
+<p>You have successfully signed out.</p>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+<form method="post" action="@Url.Action("SignOut", "Account")">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary">Sign Out</button>
+</form>
+
+<p><a href="@Url.Action("Index", "Home")">Home</a></p>
+<p><a href="@Url.Action("Login", "Account")">Log In</a></p>

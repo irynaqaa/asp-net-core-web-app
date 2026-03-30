@@ -1,7 +1,31 @@
-﻿@{
-    ViewData["Title"] = "Movie List";
+@{
+    ViewBag.Title = "Hello World";
 }
 
-<h2>My Movie List</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <script src="~/Scripts/helloWorld.js"></script>
+</head>
+<body>
+    <div>
+        <h1>@ViewBag.Greeting</h1>
+        <form action="/Hello/Hello" method="post">
+            <input type="text" name="name" placeholder="Enter your name" required />
+            <button type="submit">Say Hello</button>
+        </form>
+    </div>
+</body>
+</html>
 
-<p>Hello from our View Template!</p>
+@* Fallback routing for unmatched requests *@
+@{ 
+    Layout = null;
+    if (!Context.Request.IsBoundToRoute())
+    {
+        Response.Redirect("/Index.html");
+    }
+}

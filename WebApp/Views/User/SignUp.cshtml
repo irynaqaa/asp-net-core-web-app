@@ -1,0 +1,56 @@
+@model YourNamespace.Models.UserRegistrationModel
+
+@{   
+    ViewBag.Title = "Sign Up";
+}  
+
+<h2>@ViewBag.Title</h2>
+
+<div id="registration">
+    <form asp-action="PostSignUp" method="post" id="signup-form">
+        <div class="form-group">
+            <label asp-for="DisplayName"></label>
+            <input asp-for="DisplayName" class="form-control" required />
+            <span asp-validation-for="DisplayName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" required type="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" required type="password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" class="form-control" required type="password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="AutoLogin" name="AutoLogin" />
+            <label class="form-check-label" for="AutoLogin">Auto Login</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    <div id="loading" style="display:none;">Loading...</div>
+    <div id="response-status"></div>
+</div>
+
+@section Scripts {
+    @{Html.RenderPartial("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function () {
+            $('#signup-form').submit(function (event) {
+                $('#loading').show();
+                $('#response-status').hide();
+            });
+        });
+    </script>
+}

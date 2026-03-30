@@ -1,0 +1,16 @@
+@model HelloApiViewModel
+
+<div>
+    <input type="text" id="nameInput" placeholder="Enter your name" />
+    <h3 class="result">Hello, @Model.Name!</h3>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#nameInput').on('input', function() {
+            var name = $(this).val();
+            $('.result').text('Hello, ' + name + '!');
+        });
+    });
+</script>

@@ -1,0 +1,44 @@
+@model YourNamespace.ViewModels.LoginViewModel
+
+@{
+    ViewBag.Title = "Sign In";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <h2>Sign In</h2>
+    <form asp-action="Submit" method="post" class="needs-validation" novalidate>
+        <div class="form-group">
+            <label asp-for="UserName"></label>
+            <input asp-for="UserName" class="form-control" required />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" required type="password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="form-check">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label class="form-check-label" asp-for="RememberMe"></label>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <div class="mt-3">
+            @if (ViewBag.ResponseStatus != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ResponseStatus
+                </div>
+            }
+        </div>
+    </form>
+    <div class="mt-2">
+        <a href="/Auth/Register" class="btn btn-link">Register</a>
+        <button class="btn btn-link" onclick="switchUser()">Quick Login as User</button>
+        <button class="btn btn-link" onclick="switchUser()">Quick Login as Admin</button>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

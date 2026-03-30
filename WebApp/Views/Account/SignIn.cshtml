@@ -1,0 +1,44 @@
+@{ Layout = null; }
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In</title>
+    <link rel="stylesheet" href="/path/to/your/css/styles.css" />
+    <script src="/path/to/jquery.js"></script>
+    <script>
+        function preFillEmail(email) {
+            $('#UserName').val(email);
+        }
+    </script>
+</head>
+<body>
+    <div class="row">
+        <div class="col-4">
+            <h1>Sign In</h1>
+            <form method="post" action="/Auth/SignIn">
+                <div>
+                    <label for="UserName">Username</label>
+                    <input type="text" id="UserName" name="UserName" required />
+                </div>
+                <div>
+                    <label for="Password">Password</label>
+                    <input type="password" id="Password" name="Password" required />
+                </div>
+                <div>
+                    <input type="checkbox" id="RememberMe" name="RememberMe" />
+                    <label for="RememberMe">Remember Me</label>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <p><a href="/Account/Register">Register</a></p>
+            <h2>Quick Login</h2>
+            <button onclick="preFillEmail('user1@example.com')">User 1</button>
+            <button onclick="preFillEmail('user2@example.com')">User 2</button>
+            <button onclick="preFillEmail('user3@example.com')">User 3</button>
+        </div>
+    </div>
+</body>
+</html>
