@@ -1,0 +1,40 @@
+@page
+@model ResetModel
+@{
+    ViewData["Title"] = "Reset Logging Configuration";
+}
+
+<h2>Reset Logging Configuration</h2>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Reset Logging</button>
+</form>
+
+@if (Model.Message != null)
+{
+    <div class="alert @(Model.IsSuccess ? "alert-success" : "alert-danger")">
+        @Model.Message
+    </div>
+}
+
+@functions {
+    public class ResetModel : PageModel
+    {
+        public string Message { get; set; }
+        public bool IsSuccess { get; set; }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            // Logic to reset logging configuration
+            // Set Message and IsSuccess based on the outcome
+            Message = "Logging configuration has been reset successfully.";
+            IsSuccess = true;
+
+            return Page();
+        }
+    }
+}

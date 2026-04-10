@@ -1,0 +1,22 @@
+@page
+@model DisableLoggingModel
+@{
+    ViewData["Title"] = "Disable Logging";
+}
+
+<h2>Disable Logging</h2>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Disable Logging</button>
+</form>
+
+@functions {
+    public class DisableLoggingModel : PageModel
+    {
+        public IActionResult OnPost()
+        {
+            // Logic to disable logging
+            return RedirectToPage("Index");
+        }
+    }
+}

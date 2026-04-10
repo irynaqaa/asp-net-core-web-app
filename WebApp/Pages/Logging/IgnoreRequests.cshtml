@@ -1,0 +1,48 @@
+@page
+@model WebApp.Pages.Logging.IgnoreRequestsModel
+@{
+    ViewData["Title"] = "Ignore Requests";
+}
+
+<h2>Ignore Requests</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="requestPath">Request Path</label>
+        <input type="text" class="form-control" id="requestPath" name="requestPath" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Ignore Request</button>
+</form>
+
+@if (Model.Message != null)
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace WebApp.Pages.Logging
+{
+    public class IgnoreRequestsModel : PageModel
+    {
+        [BindProperty]
+        public string RequestPath { get; set; }
+
+        public string Message { get; set; }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            if (!string.IsNullOrEmpty(RequestPath))
+            {
+                // Logic to ignore the request path
+                Message = $"Request path '{RequestPath}' has been ignored.";
+            }
+            return Page();
+        }
+    }
+}

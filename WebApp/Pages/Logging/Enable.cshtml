@@ -1,0 +1,46 @@
+@page
+@model EnableModel
+@{
+    ViewData["Title"] = "Enable Logging";
+}
+
+<h2>Enable Logging</h2>
+
+<form method="post">
+    <button type="submit">Enable Logging</button>
+</form>
+
+@if (Model.Message != null)
+{
+    <div>@Model.Message</div>
+}
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace WebApp.Pages.Logging
+{
+    public class EnableModel : PageModel
+    {
+        public string Message { get; private set; }
+
+        public void OnGet()
+        {
+            Message = null;
+        }
+
+        public IActionResult OnPost()
+        {
+            try
+            {
+                // Logic to enable logging
+                Message = "Logging has been successfully enabled.";
+            }
+            catch
+            {
+                Message = "An error occurred while enabling logging.";
+            }
+            return Page();
+        }
+    }
+}

@@ -1,0 +1,62 @@
+@page
+@model LoggingConfigurationPageModel
+@{
+    ViewData["Title"] = "Logging Configuration";
+}
+
+<h2>Logging Configuration</h2>
+
+<form method="post">
+    <div>
+        <label for="LogLevel">Log Level:</label>
+        <select id="LogLevel" name="LogLevel">
+            <option value="Trace">Trace</option>
+            <option value="Debug">Debug</option>
+            <option value="Information">Information</option>
+            <option value="Warning">Warning</option>
+            <option value="Error">Error</option>
+            <option value="Critical">Critical</option>
+        </select>
+    </div>
+    <div>
+        <label for="LogToFile">Log to File:</label>
+        <input type="checkbox" id="LogToFile" name="LogToFile" />
+    </div>
+    <div>
+        <label for="FilePath">File Path:</label>
+        <input type="text" id="FilePath" name="FilePath" />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+    </div>
+</form>
+
+@functions {
+    public class LoggingConfigurationPageModel : PageModel
+    {
+        [BindProperty]
+        public string LogLevel { get; set; }
+
+        [BindProperty]
+        public bool LogToFile { get; set; }
+
+        [BindProperty]
+        public string FilePath { get; set; }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            // Save the logging configuration settings here
+
+            return RedirectToPage("Success");
+        }
+    }
+}

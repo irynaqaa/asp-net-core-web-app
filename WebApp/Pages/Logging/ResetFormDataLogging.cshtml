@@ -1,0 +1,24 @@
+@page
+@model WebApp.Pages.Logging.ResetFormDataLoggingModel
+@{
+    ViewData["Title"] = "Reset Logging Configuration";
+}
+
+<h2>Reset Logging Configuration</h2>
+
+<form method="get">
+    <button type="submit">Reset Logging</button>
+</form>
+
+@using Microsoft.AspNetCore.Mvc.RazorPages
+
+namespace WebApp.Pages.Logging
+{
+    public class ResetFormDataLoggingModel : PageModel
+    {
+        public void OnGet()
+        {
+            // Logic to reset logging configuration goes here
+        }
+    }
+}

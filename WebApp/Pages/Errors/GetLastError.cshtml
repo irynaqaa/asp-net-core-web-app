@@ -1,0 +1,56 @@
+@page
+@model WebApp.Pages.Errors.GetLastErrorModel
+@{
+    ViewData["Title"] = "Last Error Log";
+}
+
+<h2>Last Logged Error</h2>
+
+<div>
+    @if (Model.LastErrorMessage != null)
+    {
+        <p>@Model.LastErrorMessage</p>
+    }
+    else
+    {
+        <p>No error messages logged.</p>
+    }
+</div>
+
+<button id="refreshButton" asp-page-handler="Refresh">Refresh Error Log</button>
+
+@section Scripts {
+    <script>
+        document.getElementById('refreshButton').addEventListener('click', function () {
+            location.reload();
+        });
+    </script>
+}
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace WebApp.Pages.Errors
+{
+    public class GetLastErrorModel : PageModel
+    {
+        public string LastErrorMessage { get; private set; }
+
+        public void OnGet()
+        {
+            LastErrorMessage = RetrieveLastError();
+        }
+
+        public IActionResult OnPostRefresh()
+        {
+            LastErrorMessage = RetrieveLastError();
+            return Page();
+        }
+
+        private string RetrieveLastError()
+        {
+            // Logic to retrieve the last error message from the service layer
+            return "Sample error message"; // Replace with actual retrieval logic
+        }
+    }
+}

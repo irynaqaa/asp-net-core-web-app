@@ -1,0 +1,38 @@
+@page
+@model WebApp.Pages.Logging.TraceIDModel
+@{
+    ViewData["Title"] = "Trace ID Logging";
+}
+
+<h2>Trace ID Logging</h2>
+
+<button id="logButton" class="btn btn-primary" onclick="logTraceId()">Log Trace ID</button>
+
+<script>
+    function logTraceId() {
+        fetch('/Logging/TraceID/Log', {
+            method: 'POST'
+        }).then(response => {
+            if (response.ok) {
+                alert('Trace ID logged successfully.');
+            } else {
+                alert('Error logging Trace ID.');
+            }
+        });
+    }
+</script>
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace WebApp.Pages.Logging
+{
+    public class TraceIDModel : PageModel
+    {
+        public IActionResult OnPostLog()
+        {
+            // Logic to trigger logging configuration
+            return new JsonResult(new { success = true });
+        }
+    }
+}

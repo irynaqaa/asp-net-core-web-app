@@ -1,0 +1,83 @@
+@page
+@model WebApp.Pages.Logging.EditModel
+@{
+    ViewData["Title"] = "Edit Logging Configuration";
+}
+
+<h2>Edit Logging Configuration</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Configuration.IsEnabled"></label>
+        <input asp-for="Configuration.IsEnabled" class="form-control" />
+        <span asp-validation-for="Configuration.IsEnabled" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Configuration.LogLevelEvaluator"></label>
+        <input asp-for="Configuration.LogLevelEvaluator" class="form-control" />
+        <span asp-validation-for="Configuration.LogLevelEvaluator" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Configuration.CustomLogger"></label>
+        <input asp-for="Configuration.CustomLogger" class="form-control" />
+        <span asp-validation-for="Configuration.CustomLogger" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@if (Model.SuccessMessage != null)
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
+
+namespace WebApp.Pages.Logging
+{
+    public class EditModel : PageModel
+    {
+        [BindProperty]
+        public SerilogWebClassicConfiguration Configuration { get; set; }
+
+        public string SuccessMessage { get; private set; }
+        public string ErrorMessage { get; private set; }
+
+        public void OnGet()
+        {
+            Configuration = new SerilogWebClassicConfiguration();
+        }
+
+        public IActionResult OnPost()
+        {
+            if (!ModelState.IsValid)
+            {
+                ErrorMessage = "Please correct the errors and try again.";
+                return Page();
+            }
+
+            // Save the configuration logic here
+
+            SuccessMessage = "Logging configuration updated successfully.";
+            return Page();
+        }
+    }
+
+    public class SerilogWebClassicConfiguration
+    {
+        [Required]
+        public bool IsEnabled { get; set; }
+        
+        [Required]
+        public string LogLevelEvaluator { get; set; }
+        
+        [Required]
+        public string CustomLogger { get; set; }
+    }
+}

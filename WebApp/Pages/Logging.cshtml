@@ -1,0 +1,43 @@
+@page
+@model WebApp.Pages.LoggingModel
+@{
+    ViewData["Title"] = "Logging";
+}
+
+<h2>Logging</h2>
+
+<form method="post" asp-page-handler="LogAction">
+    <button type="submit">Log Action</button>
+</form>
+
+<h3>Log Messages</h3>
+<ul>
+    @foreach (var message in Model.LogMessages)
+    {
+        <li>@message</li>
+    }
+</ul>
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Collections.Generic;
+using System.Net;
+
+namespace WebApp.Pages
+{
+    public class LoggingModel : PageModel
+    {
+        public List<string> LogMessages { get; private set; } = new List<string>();
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPostLogAction()
+        {
+            var hostName = Dns.GetHostName();
+            LogMessages.Add($"Log action triggered from host: {hostName}");
+            return Page();
+        }
+    }
+}

@@ -1,0 +1,16 @@
+@page
+@model WebApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Welcome to Our Application!</h1>
+<p>This is the main entry point for the application.</p>
+
+@functions {
+    public void OnGet()
+    {
+        var logger = HttpContext.RequestServices.GetService<ILogger<IndexModel>>();
+        logger.LogInformation("Index page accessed.");
+    }
+}

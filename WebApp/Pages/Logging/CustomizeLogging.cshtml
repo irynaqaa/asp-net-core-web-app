@@ -1,0 +1,67 @@
+@page
+@model WebApp.Pages.Logging.CustomizeLoggingModel
+@{
+    ViewData["Title"] = "Customize Logging";
+}
+
+<h2>Customize Logging</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="LogLevel">Log Level</label>
+        <select id="LogLevel" name="LogLevel" class="form-control">
+            <option value="Trace">Trace</option>
+            <option value="Debug">Debug</option>
+            <option value="Information">Information</option>
+            <option value="Warning">Warning</option>
+            <option value="Error">Error</option>
+            <option value="Critical">Critical</option>
+            <option value="None">None</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="OutputFormat">Output Format</label>
+        <select id="OutputFormat" name="OutputFormat" class="form-control">
+            <option value="Text">Text</option>
+            <option value="Json">JSON</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@if (Model.Message != null)
+{
+    <div class="alert alert-success mt-3">@Model.Message</div>
+}
+
+namespace WebApp.Pages.Logging
+{
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.RazorPages;
+
+    public class CustomizeLoggingModel : PageModel
+    {
+        [BindProperty]
+        public string LogLevel { get; set; }
+
+        [BindProperty]
+        public string OutputFormat { get; set; }
+
+        public string Message { get; set; }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            if (ModelState.IsValid)
+            {
+                // Save the logging configuration logic here
+                Message = "Logging configuration saved successfully.";
+                return Page();
+            }
+            return Page();
+        }
+    }
+}
