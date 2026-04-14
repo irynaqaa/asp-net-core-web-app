@@ -1,0 +1,83 @@
+@page
+@model WebApp.Pages.Logging.IndexModel
+@{
+    ViewData["Title"] = "Logging Configuration";
+}
+
+<h2>Logging Configuration</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="RequestFilter">Request Filter</label>
+        <input type="text" class="form-control" id="RequestFilter" name="RequestFilter" value="@Model.RequestFilter" />
+    </div>
+    <div class="form-group">
+        <label for="EnableLogging">Enable Logging</label>
+        <input type="checkbox" id="EnableLogging" name="EnableLogging" @(Model.EnableLogging ? "checked" : "") />
+    </div>
+    <div class="form-group">
+        <label for="StaticLogLevel">Static Log Level</label>
+        <select class="form-control" id="StaticLogLevel" name="StaticLogLevel">
+            <option value="Trace" @(Model.StaticLogLevel == "Trace" ? "selected" : "")>Trace</option>
+            <option value="Debug" @(Model.StaticLogLevel == "Debug" ? "selected" : "")>Debug</option>
+            <option value="Information" @(Model.StaticLogLevel == "Information" ? "selected" : "")>Information</option>
+            <option value="Warning" @(Model.StaticLogLevel == "Warning" ? "selected" : "")>Warning</option>
+            <option value="Error" @(Model.StaticLogLevel == "Error" ? "selected" : "")>Error</option>
+            <option value="Critical" @(Model.StaticLogLevel == "Critical" ? "selected" : "")>Critical</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="DynamicLogLevel">Dynamic Log Level</label>
+        <select class="form-control" id="DynamicLogLevel" name="DynamicLogLevel">
+            <option value="Trace" @(Model.DynamicLogLevel == "Trace" ? "selected" : "")>Trace</option>
+            <option value="Debug" @(Model.DynamicLogLevel == "Debug" ? "selected" : "")>Debug</option>
+            <option value="Information" @(Model.DynamicLogLevel == "Information" ? "selected" : "")>Information</option>
+            <option value="Warning" @(Model.DynamicLogLevel == "Warning" ? "selected" : "")>Warning</option>
+            <option value="Error" @(Model.DynamicLogLevel == "Error" ? "selected" : "")>Error</option>
+            <option value="Critical" @(Model.DynamicLogLevel == "Critical" ? "selected" : "")>Critical</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="EnrichLogs">Enrich Logs with User Claims</label>
+        <input type="checkbox" id="EnrichLogs" name="EnrichLogs" @(Model.EnrichLogs ? "checked" : "") />
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@functions {
+    public string RequestFilter { get; set; }
+    public bool EnableLogging { get; set; }
+    public string StaticLogLevel { get; set; }
+    public string DynamicLogLevel { get; set; }
+    public bool EnrichLogs { get; set; }
+
+    public void OnGet()
+    {
+        // Load existing settings
+    }
+
+    public void OnPost()
+    {
+        // Save settings
+    }
+}
+
+namespace WebApp.Pages.Logging
+{
+    public class IndexModel : PageModel
+    {
+        public string RequestFilter { get; set; }
+        public bool EnableLogging { get; set; }
+        public string StaticLogLevel { get; set; }
+        public string DynamicLogLevel { get; set; }
+        public bool EnrichLogs { get; set; }
+
+        public void OnGet()
+        {
+        }
+
+        public void OnPost()
+        {
+        }
+    }
+}
