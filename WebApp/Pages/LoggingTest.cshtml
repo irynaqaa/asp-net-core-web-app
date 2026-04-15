@@ -1,0 +1,50 @@
+@page
+@model WebApp.Pages.LoggingTestModel
+@{
+    ViewData["Title"] = "Logging Test";
+}
+
+<h2>Logging Test</h2>
+<button id="logButton" onclick="logReferrer()">Log Referrer URL</button>
+
+<script>
+    function logReferrer() {
+        fetch('/LoggingTest/LogReferrer', { method: 'POST' })
+            .then(response => {
+                if (response.ok) {
+                    alert('Referrer URL logged successfully.');
+                } else {
+                    alert('Failed to log referrer URL.');
+                }
+            });
+    }
+</script>
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Logging;
+
+namespace WebApp.Pages
+{
+    public class LoggingTestModel : PageModel
+    {
+        private readonly ILogger<LoggingTestModel> _logger;
+
+        public LoggingTestModel(ILogger<LoggingTestModel> logger)
+        {
+            _logger = logger;
+        }
+
+        public void OnGet()
+        {
+        }
+
+        [HttpPost]
+        public IActionResult OnPostLogReferrer()
+        {
+            var referrer = Request.Headers["Referer"].ToString();
+            _logger.LogInformation("Referrer URL: {Referrer}", referrer);
+            return new OkResult();
+        }
+    }
+}

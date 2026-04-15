@@ -1,0 +1,33 @@
+@page
+@model EnrichModel
+@{
+    ViewData["Title"] = "Log Enrichment";
+}
+
+<h2>Log Enrichment</h2>
+<p>The log enrichment process has been triggered.</p>
+<form method="post">
+    <button type="submit">Trigger Enrichment</button>
+</form>
+
+@if (Model.IsEnrichmentTriggered)
+{
+    <p>Enrichment process is in progress...</p>
+}
+
+public class EnrichModel : PageModel
+{
+    public bool IsEnrichmentTriggered { get; private set; }
+
+    public void OnGet()
+    {
+        IsEnrichmentTriggered = false;
+    }
+
+    public IActionResult OnPost()
+    {
+        IsEnrichmentTriggered = true;
+        // Logic to trigger the enrichment process goes here
+        return Page();
+    }
+}

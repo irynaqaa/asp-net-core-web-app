@@ -1,62 +1,60 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.HttpsPolicy;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.EntityFrameworkCore;
-using WebApp.Data;
+using Serilog;
 
-namespace WebApp
+public class Startup
 {
-    public class Startup
+    public void ConfigureServices(IServiceCollection services)
     {
-        public Startup(IConfiguration configuration)
+        services.AddHttpContextAccessor();
+        services.AddScoped<PasswordFilterService>();
+        services.AddSingleton<LoggingService>();
+        services.AddSingleton<LoggingConfigurationService>();
+        ConfigureLogging(services);
+    }
+
+    public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+    {
+        if (env.IsDevelopment())
         {
-            Configuration = configuration;
+            app.UseDeveloperExceptionPage();
+        }
+        else
+        {
+            app.UseExceptionHandler("/Error");
+            app.UseHsts();
         }
 
-        public IConfiguration Configuration { get; }
-
-        // This method gets called by the runtime. Use this method to add services to the container.
-        public void ConfigureServices(IServiceCollection services)
+        app.UseHttpsRedirection();
+        app.UseStaticFiles();
+        app.UseRouting();
+        app.UseMiddleware<RequestLoggingMiddleware>();
+        app.UseAuthorization();
+        app.UseEndpoints(endpoints =>
         {
-            services.AddControllersWithViews();
+            endpoints.MapRazorPages();
+        });
+    }
 
-            services.AddDbContext<MovieContext>(options =>
-                    options.UseSqlServer(Configuration.GetConnectionString("MovieContext")));
-        }
+    private void ConfigureLogging(IServiceCollection services)
+    {
+        Log.Logger = new LoggerConfiguration()
+            .Enrich.With<EnrichWithUserAgent>()
+            .Enrich.With<EnrichWithReferrerURL>()
+            .Enrich.With<EnrichWithHttpRequestType>()
+            .Enrich.With<EnrichWithHttpRequestNumber>()
+            .Enrich.With<EnrichWithHttpRequestId>()
+            .Enrich.With<EnrichWithClientHostName>()
+            .Enrich.With<ClaimValueEnricher>()
+            .WriteTo.Console()
+            .CreateLogger();
 
-        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        services.AddLogging(loggingBuilder =>
         {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-            else
-            {
-                app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
-            }
-            app.UseHttpsRedirection();
-            app.UseStaticFiles();
-
-            app.UseRouting();
-
-            app.UseAuthorization();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapControllerRoute(
-                    name: "default",
-                    pattern: "{controller=Home}/{action=Index}/{id?}");
-            });
-        }
+            loggingBuilder.ClearProviders();
+            loggingBuilder.AddSerilog();
+        });
     }
 }

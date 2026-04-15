@@ -1,0 +1,47 @@
+@page
+@model WebApp.Pages.LoggingModel
+@{
+    ViewData["Title"] = "Logging";
+}
+
+<h2>Logging</h2>
+
+<form method="post">
+    <button type="submit">Trigger Logging</button>
+</form>
+
+@if (Model.LogMessage != null)
+{
+    <div>
+        <strong>Log Message:</strong> @Model.LogMessage
+    </div>
+}
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Logging;
+
+namespace WebApp.Pages
+{
+    public class LoggingModel : PageModel
+    {
+        private readonly ILogger<LoggingModel> _logger;
+        public string LogMessage { get; private set; }
+
+        public LoggingModel(ILogger<LoggingModel> logger)
+        {
+            _logger = logger;
+        }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            LogMessage = "Logging action triggered.";
+            _logger.LogInformation(LogMessage);
+            return Page();
+        }
+    }
+}

@@ -1,0 +1,67 @@
+@page
+@model WebApp.Pages.Movies.IndexModel
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<h1>Movies</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Director</th>
+            <th>Release Year</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model.Movies)
+        {
+            <tr>
+                <td>@movie.Title</td>
+                <td>@movie.Director</td>
+                <td>@movie.ReleaseYear</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@functions {
+    public class Movie
+    {
+        public string Title { get; set; }
+        public string Director { get; set; }
+        public int ReleaseYear { get; set; }
+    }
+}
+
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Logging;
+using System.Collections.Generic;
+
+namespace WebApp.Pages.Movies
+{
+    public class IndexModel : PageModel
+    {
+        private readonly ILoggingService _loggingService;
+
+        public IndexModel(ILoggingService loggingService)
+        {
+            _loggingService = loggingService;
+        }
+
+        public List<Movie> Movies { get; set; }
+
+        public void OnGet()
+        {
+            Movies = new List<Movie>
+            {
+                new Movie { Title = "Inception", Director = "Christopher Nolan", ReleaseYear = 2010 },
+                new Movie { Title = "The Matrix", Director = "Lana Wachowski, Lilly Wachowski", ReleaseYear = 1999 },
+                new Movie { Title = "Interstellar", Director = "Christopher Nolan", ReleaseYear = 2014 }
+            };
+
+            _loggingService.Log($"Accessed Movies page: {Request.Path}");
+        }
+    }
+}

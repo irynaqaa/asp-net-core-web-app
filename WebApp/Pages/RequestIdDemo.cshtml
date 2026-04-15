@@ -1,0 +1,22 @@
+@page
+@model RequestIdDemoModel
+@{
+    ViewData["Title"] = "Request ID Demo";
+}
+
+<h2>Current HTTP Request ID</h2>
+<p>@Model.RequestId</p>
+
+@functions {
+    public string RequestId { get; set; }
+
+    public void OnGet()
+    {
+        RequestId = TryGetCurrentHttpRequestId();
+    }
+
+    private string TryGetCurrentHttpRequestId()
+    {
+        return HttpContext?.TraceIdentifier;
+    }
+}

@@ -1,0 +1,67 @@
+@page
+@model WebApp.Pages.Logging.EnrichWithClaimValueModel
+@{
+    ViewData["Title"] = "Enrich With Claim Value";
+}
+
+<h2>Enrich With Claim Value</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="ClaimType"></label>
+        <input asp-for="ClaimType" class="form-control" />
+        <span asp-validation-for="ClaimType" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ClaimValue"></label>
+        <input asp-for="ClaimValue" class="form-control" />
+        <span asp-validation-for="ClaimValue" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enrich</button>
+</form>
+
+@if (Model.Result != null)
+{
+    <div class="alert alert-info">
+        @Model.Result
+    </div>
+}
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace WebApp.Pages.Logging
+{
+    public class EnrichWithClaimValueModel : PageModel
+    {
+        [BindProperty]
+        public string ClaimType { get; set; }
+
+        [BindProperty]
+        public string ClaimValue { get; set; }
+
+        public string Result { get; private set; }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            if (ModelState.IsValid)
+            {
+                Result = EnrichWithClaimValue(ClaimType, ClaimValue);
+                return Page();
+            }
+            return Page();
+        }
+
+        private string EnrichWithClaimValue(string claimType, string claimValue)
+        {
+            // Implement the enrichment logic here
+            return $"Claim of type '{claimType}' enriched with value '{claimValue}'.";
+        }
+    }
+}

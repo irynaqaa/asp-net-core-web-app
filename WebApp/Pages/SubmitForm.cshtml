@@ -1,0 +1,60 @@
+@page
+@model SubmitFormModel
+@{
+    ViewData["Title"] = "Submit Form";
+}
+
+<h2>Submit Form</h2>
+
+<form method="post">
+    <div>
+        <label asp-for="UserData.Username"></label>
+        <input asp-for="UserData.Username" />
+    </div>
+    <div>
+        <label asp-for="UserData.Password"></label>
+        <input asp-for="UserData.Password" type="password" />
+    </div>
+    <button type="submit">Submit</button>
+</form>
+
+@if (Model.IsSubmitted)
+{
+    <div>
+        <p>Data processed successfully. Your masked password is: @Model.MaskedPassword</p>
+    </div>
+}
+
+public class SubmitFormModel : PageModel
+{
+    [BindProperty]
+    public UserData UserData { get; set; }
+
+    public bool IsSubmitted { get; private set; }
+    public string MaskedPassword { get; private set; }
+
+    public void OnGet()
+    {
+        UserData = new UserData();
+    }
+
+    public void OnPost()
+    {
+        if (ModelState.IsValid)
+        {
+            MaskedPassword = FilterPasswords(UserData.Password);
+            IsSubmitted = true;
+        }
+    }
+
+    private string FilterPasswords(string password)
+    {
+        return new string('*', password.Length);
+    }
+}
+
+public class UserData
+{
+    public string Username { get; set; }
+    public string Password { get; set; }
+}

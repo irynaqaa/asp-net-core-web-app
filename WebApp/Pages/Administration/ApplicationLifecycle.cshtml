@@ -1,0 +1,42 @@
+@page
+@model WebApp.Pages.Administration.ApplicationLifecycleModel
+@{
+    ViewData["Title"] = "Application Lifecycle Management";
+}
+
+<h2>Application Lifecycle Management</h2>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Dispose Resources</button>
+</form>
+
+@if (Model.Message != null)
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+@using Microsoft.AspNetCore.Mvc.RazorPages
+
+namespace WebApp.Pages.Administration
+{
+    public class ApplicationLifecycleModel : PageModel
+    {
+        public string Message { get; set; }
+
+        public void OnGet()
+        {
+        }
+
+        public IActionResult OnPost()
+        {
+            DisposeResources();
+            Message = "Resources have been disposed.";
+            return Page();
+        }
+
+        private void DisposeResources()
+        {
+            // Logic to dispose resources
+        }
+    }
+}

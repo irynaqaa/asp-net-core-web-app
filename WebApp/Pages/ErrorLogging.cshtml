@@ -1,0 +1,54 @@
+@page
+@model ErrorLoggingModel
+@{
+    ViewData["Title"] = "Error Logging";
+}
+
+<h2>Error Logging</h2>
+
+<button id="throwErrorButton" onclick="throwError()">Throw Error</button>
+
+<script>
+    function throwError() {
+        throw new Error("This is a test error.");
+    }
+</script>
+
+@functions {
+    public void OnGet()
+    {
+    }
+}
+
+namespace WebApp.Pages
+{
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Mvc.RazorPages;
+    using Microsoft.Extensions.Logging;
+
+    public class ErrorLoggingModel : PageModel
+    {
+        private readonly ILogger<ErrorLoggingModel> _logger;
+
+        public ErrorLoggingModel(ILogger<ErrorLoggingModel> logger)
+        {
+            _logger = logger;
+        }
+
+        public void OnGet()
+        {
+        }
+
+        public void OnPostThrowError()
+        {
+            try
+            {
+                throw new System.Exception("This is a test exception for logging.");
+            }
+            catch (System.Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while throwing an exception.");
+            }
+        }
+    }
+}

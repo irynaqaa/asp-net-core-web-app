@@ -1,0 +1,87 @@
+@page
+@model WebApp.Pages.Logging.EditModel
+@{
+    ViewData["Title"] = "Edit Logging Configuration";
+}
+
+<h2>Edit Logging Configuration</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="LoggingEnabled"></label>
+        <input asp-for="LoggingEnabled" class="form-control" />
+        <span asp-validation-for="LoggingEnabled" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="LogLevel"></label>
+        <select asp-for="LogLevel" class="form-control">
+            <option value="">Select Log Level</option>
+            <option value="Trace">Trace</option>
+            <option value="Debug">Debug</option>
+            <option value="Information">Information</option>
+            <option value="Warning">Warning</option>
+            <option value="Error">Error</option>
+            <option value="Critical">Critical</option>
+        </select>
+        <span asp-validation-for="LogLevel" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="FormDataLoggingStrategy"></label>
+        <input asp-for="FormDataLoggingStrategy" class="form-control" />
+        <span asp-validation-for="FormDataLoggingStrategy" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
+
+namespace WebApp.Pages.Logging
+{
+    public class EditModel : PageModel
+    {
+        [BindProperty]
+        public bool LoggingEnabled { get; set; }
+
+        [BindProperty]
+        [Required]
+        public string LogLevel { get; set; }
+
+        [BindProperty]
+        [Required]
+        public string FormDataLoggingStrategy { get; set; }
+
+        public void OnGet()
+        {
+            // Load existing configuration
+        }
+
+        public IActionResult OnPost()
+        {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            try
+            {
+                // Update logging configuration
+                return RedirectToPage("./Index");
+            }
+            catch
+            {
+                ModelState.AddModelError(string.Empty, "An error occurred while updating the logging configuration.");
+                return Page();
+            }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+@page
+@model ErrorLogModel
+@{
+    ViewData["Title"] = "Error Log";
+}
+
+<h2>Error Log</h2>
+
+@if (Model.ErrorMessage != null)
+{
+    <div>
+        <h4>Error Message:</h4>
+        <p>@Model.ErrorMessage</p>
+        <h4>Stack Trace:</h4>
+        <pre>@Model.StackTrace</pre>
+    </div>
+}
+else
+{
+    <p>No errors logged.</p>
+}
+
+<form method="post">
+    <button type="submit">Refresh Error Log</button>
+</form>
+
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.IO;
+
+namespace WebApp.Pages
+{
+    public class ErrorLogModel : PageModel
+    {
+        public string ErrorMessage { get; private set; }
+        public string StackTrace { get; private set; }
+
+        public void OnGet()
+        {
+            LoadErrorLog();
+        }
+
+        public IActionResult OnPost()
+        {
+            LoadErrorLog();
+            return Page();
+        }
+
+        private void LoadErrorLog()
+        {
+            var logFilePath = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "error.log");
+            if (System.IO.File.Exists(logFilePath))
+            {
+                var logContent = System.IO.File.ReadAllLines(logFilePath);
+                if (logContent.Length > 0)
+                {
+                    ErrorMessage = logContent[0];
+                    StackTrace = logContent.Length > 1 ? string.Join("\n", logContent, 1, logContent.Length - 1) : string.Empty;
+                }
+            }
+        }
+    }
+}
